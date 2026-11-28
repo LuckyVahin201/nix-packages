@@ -1,0 +1,26 @@
+{ pkgs }:
+
+let 
+  pname = "lightcraft";
+  version = "0.21.1";
+  cargoHash = "sha256-TU5eFCjfZrpUTn9r/z5EOG5axvVMz5drG8be1GHjTMI=";
+  sourceHash = "sha256-2iqJCmah1bEVCxQ1VeiPWuhuHcR6U6gj6BYYUu4EcsY=";
+
+  source = pkgs.fetchFromGitHub {
+    owner = "storytold";
+    repo = "lightcraft";
+    rev = "v${version}";
+    hash = sourceHash;
+  };
+in
+pkgs.rustPlatform.buildRustPackage {
+  inherit pname version cargoHash;
+  src = source;
+
+  postPatch = ''
+    sed -n '/^\[\[patch.unused\]\]/,$ s/^name = "\(.*\)"$/\1/p' Cargo.lock |
+    while read -r name; do
+      sed -i "/^$name = /d" Cargo.toml
+    done
+  '';
+}

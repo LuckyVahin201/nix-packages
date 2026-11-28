@@ -4,10 +4,11 @@ let
   pname = "helium"; # for some reason wrapType2 expects this not name? stupid thing.
   version = "0.22.1.1";
   arch = "x86_64";
+  hash = "sha256-r0aE4ONRpoU03DNEOzadArw6wmM3NMl4SMinQ5vLs2c=";
 
   src = pkgs.fetchurl {
     url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-${arch}.AppImage";
-    hash = "sha256-r0aE4ONRpoU03DNEOzadArw6wmM3NMl4SMinQ5vLs2c=";
+    hash = hash;
   };
 
   originalContents = pkgs.appimageTools.extract {
