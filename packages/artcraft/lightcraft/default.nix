@@ -19,13 +19,13 @@ in
 pkgs.appimageTools.wrapType2 {
   inherit pname version src;
 
-  # extraInstallCommands = ''
-  #   install -Dm644 ${originalContents}/helium.desktop \
-  #     $out/share/applications/helium.desktop
+  extraInstallCommands = ''
+    install -Dm644 \
+      ${originalContents}/usr/share/applications/ai.storyteller.lightcraft.desktop \
+      $out/share/applications/ai.storyteller.lightcraft.desktop
 
-  #   install -Dm644 ${originalContents}/usr/share/icons/hicolor/256x256/apps/helium.png \
-  #     $out/share/icons/hicolor/256x256/apps/helium.png
-  # ''; # 
+      cp -r ${originalContents}/usr/share/icons $out/share/
+  '';
 
   extraPkgs = pkgs: with pkgs; [
     vulkan-loader

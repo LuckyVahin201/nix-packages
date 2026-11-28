@@ -23,7 +23,6 @@ pkgs.appimageTools.wrapType2 {
     install -Dm644 ${originalContents}/helium.desktop \
       $out/share/applications/helium.desktop
 
-    install -Dm644 ${originalContents}/usr/share/icons/hicolor/256x256/apps/helium.png \
-      $out/share/icons/hicolor/256x256/apps/helium.png
+    cp -r ${originalContents}/usr/share/icons $out/share/
   ''; # 
 }
