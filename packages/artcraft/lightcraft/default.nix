@@ -24,9 +24,7 @@ pkgs.appimageTools.wrapType2 {
       ${originalContents}/usr/share/applications/ai.storyteller.lightcraft.desktop \
       $out/share/applications/ai.storyteller.lightcraft.desktop
 
-      cp -r ${originalContents}/usr/share/icons $out/share/
-
-      sed -i 's|^Exec=|Exec=env WGPU_BACKEND=gl |' $out/share/applications/ai.storyteller.lightcraft.desktop
+    cp -r ${originalContents}/usr/share/icons $out/share/
 
   '';
 
