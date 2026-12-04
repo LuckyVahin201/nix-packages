@@ -16,6 +16,7 @@
       packages.x86_64-linux = {
         helium = pkgs.callPackage ./packages/helium/default.nix {};
         lightcraft = pkgs.callPackage ./packages/artcraft/lightcraft/default.nix {};
+        moonfin = pkgs.callPackage ./packages/moonfin/default.nix {};
       };
     };
 }
